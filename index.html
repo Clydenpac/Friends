@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Jess</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='favicon.png') }}"/>
+</head>
+
+<body>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-content">
+            ✨This is either the smoothest thing I have ever done or the most awkward — either way, hopefully this shows you I'm more than just a "text me" kind of guy.✨
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="container">
+
+        <div class="card">
+
+            <h1 style="color: #a00ca082;">Good Day Ms. 🌟</h1>
+
+            <p class="dynamic-text">
+                I know this is a bit unconventional, but I wanted to do something special for you as a way of introducing myself into your life.
+            </p>
+
+            <p class="hint">
+                I figured, why not — since I get weirdly nervous around you.
+                From the first day I saw you, I’ve been waiting for the ice to break between us.
+                Now that we are here, I’m hoping to get the honor of having you in my life,
+                and I’d really value your friendship as a starting point for us.
+            </p>
+
+            <!-- BUTTONS -->
+            <div class="contact">
+
+                <!-- WHATSAPP -->
+                <a href="https://wa.me/27793206317"
+                   target="_blank"
+                   class="icon-btn">
+
+                    <img src="{{ url_for('static', filename='app.jpg') }}"
+                         class="icon-img"
+                         alt="WhatsApp">
+
+                    <span class="icon-label">WhatsApp</span>
+                </a>
+
+                <!-- INSTAGRAM -->
+                <a href="{{ url_for('instagram') }}"
+                   class="icon-btn">
+
+                    <img src="{{ url_for('static', filename='insta.jpg') }}"
+                         class="icon-img"
+                         alt="Instagram">
+
+                    <span class="icon-label">Instagram</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

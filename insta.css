@@ -1,0 +1,6 @@
+body {
+    background: linear-gradient(135deg, #030719 0%, #7c06ae 100%);
+    background-attachment: fixed; /* Keeps background still while scrolling */
+    min-height: 100vh;
+    margin: 0;
+}
