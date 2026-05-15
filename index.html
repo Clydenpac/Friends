@@ -6,12 +6,284 @@
 
     <title>Jess</title>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css'"/>
-
     <!-- FAVICON -->
     <link rel="icon" type="image/png"
-          href="filename='favicon.png"/>
+          href="favicon.png"/>
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        /* =========================
+           BODY (CENTER LOCKED)
+        ========================= */
+
+        body{
+            font-family:'Roboto',sans-serif;
+
+            width:100%;
+            min-height:100dvh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:20px;
+
+            overflow:hidden;
+
+            color:white;
+
+            position:relative;
+
+            /* 💖 BACKGROUND */
+            background:
+                radial-gradient(circle at 20% 20%,
+                    rgba(255,105,180,0.35),
+                    transparent 45%),
+
+                radial-gradient(circle at 80% 30%,
+                    rgba(255,182,193,0.30),
+                    transparent 50%),
+
+                linear-gradient(
+                    135deg,
+                    #0b0b1a,
+                    #1a0b1f
+                );
+        }
+
+        /* =========================
+           MARQUEE (RESTORED + SAFE)
+        ========================= */
+
+        .marquee{
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:100%;
+
+            overflow:hidden;
+
+            z-index:100;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+
+            border-bottom:1px solid rgba(255,255,255,0.10);
+        }
+
+        .marquee-content{
+            white-space:nowrap;
+
+            display:inline-block;
+
+            padding:12px 0;
+
+            font-size:0.95rem;
+            font-weight:500;
+
+            color:rgba(255,255,255,0.92);
+
+            animation:scrollText 18s linear infinite;
+        }
+
+        @keyframes scrollText{
+            from{ transform:translateX(100%); }
+            to{ transform:translateX(-100%); }
+        }
+
+        /* =========================
+           CENTER WRAPPER
+        ========================= */
+
+        .container{
+            width:100%;
+            min-height:100dvh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            position:relative;
+            z-index:2;
+        }
+
+        /* =========================
+           CARD (GLASS UI)
+        ========================= */
+
+        .card{
+            width:92%;
+            max-width:500px;
+
+            padding:50px 35px;
+
+            text-align:center;
+
+            border-radius:28px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(18px);
+            -webkit-backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            box-shadow:
+                0 15px 40px rgba(107, 1, 1, 0.35),
+                0 0 45px rgba(150, 4, 77, 0.25);
+
+            transition:0.3s ease;
+
+            position:relative;
+
+            will-change:transform;
+        }
+
+        .card:hover{
+            transform:translateY(-4px);
+        }
+
+        /* =========================
+           TEXT
+        ========================= */
+
+        h1{
+            font-size:clamp(2rem,5vw,3rem);
+
+            margin-bottom:20px;
+
+            font-weight:700;
+
+            line-height:1.2;
+
+            text-shadow:0 4px 12px rgba(0,0,0,0.35);
+        }
+
+        .dynamic-text{
+            margin:20px 0;
+
+            font-size:1.05rem;
+
+            line-height:1.8;
+
+            color:rgba(255,255,255,0.92);
+        }
+
+        .hint{
+            margin-bottom:30px;
+
+            font-size:0.95rem;
+
+            line-height:1.7;
+
+            color:rgba(255,255,255,0.75);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .contact{
+            display:flex;
+            justify-content:center;
+            gap:24px;
+            flex-wrap:wrap;
+        }
+
+        .icon-btn{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+
+            gap:8px;
+
+            text-decoration:none;
+
+            transition:0.3s ease;
+        }
+
+        .icon-btn:hover{
+            transform:translateY(-5px) scale(1.05);
+        }
+
+        /* ICON */
+
+        .icon-img{
+            width:70px;
+            height:70px;
+
+            object-fit:contain;
+
+            border-radius:50%;
+
+            border:5px solid rgba(255,105,180,0.25);
+
+            box-shadow:0 8px 20px rgba(255,105,180,0.35);
+
+            transition:0.3s ease;
+        }
+
+        .icon-btn:hover .icon-img{
+            box-shadow:0 6px 24px rgba(255,105,180,0.60);
+        }
+
+        /* LABEL */
+
+        .icon-label{
+            font-size:0.8rem;
+            font-weight:600;
+
+            color:rgba(255,255,255,0.90);
+
+            letter-spacing:0.04em;
+        }
+
+        /* =========================
+           MOBILE STABILITY FIX
+        ========================= */
+
+        @media (max-width:480px){
+
+            body{
+                padding:16px;
+            }
+
+            .card{
+                padding:35px 20px;
+                border-radius:22px;
+            }
+
+            h1{
+                font-size:1.9rem;
+            }
+
+            .dynamic-text{
+                font-size:1rem;
+            }
+
+            .hint{
+                font-size:0.9rem;
+            }
+
+            .icon-img{
+                width:58px;
+                height:58px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -36,9 +308,9 @@
 
             <p class="hint">
                 I figured, why not — since I get weirdly nervous around you.
-                From the first day I saw you, I’ve been waiting for the ice to break between us.
-                Now that we are here, I’m hoping to get the honor of having you in my life,
-                and I’d really value your friendship as a starting point for us.
+                From the first day I saw you, I've been waiting for the ice to break between us.
+                Now that we are here, I'm hoping to get the honor of having you in my life,
+                and I'd really value your friendship as a starting point for us.
             </p>
 
             <!-- BUTTONS -->
@@ -49,7 +321,7 @@
                    target="_blank"
                    class="icon-btn">
 
-                    <img src="{{ url_for('static', filename='app.jpg') }}"
+                    <img src="app.jpg"
                          class="icon-img"
                          alt="WhatsApp">
 
@@ -57,10 +329,10 @@
                 </a>
 
                 <!-- INSTAGRAM -->
-                <a href="{{ url_for('instagram') }}"
+                <a href="/instagram"
                    class="icon-btn">
 
-                    <img src="{{ url_for('static', filename='insta.jpg') }}"
+                    <img src="insta.jpg"
                          class="icon-img"
                          alt="Instagram">
 
